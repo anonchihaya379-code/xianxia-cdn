@@ -253,7 +253,7 @@ html.xx-preview body { display: grid; place-items: center; }
 .v .fig > .rig:not(.cur), .v .fig > .rig-fb:not(.cur), .v .fig.has-rig > .ph-fig { display: none; }
 .v .fig > [data-ci="2"] { -webkit-mask-image: linear-gradient(to bottom, #000 449px, rgba(0,0,0,.55) 501px, transparent 544px); mask-image: linear-gradient(to bottom, #000 449px, rgba(0,0,0,.55) 501px, transparent 544px); }
 .v .fig > [data-ci="0"] { -webkit-mask-image: linear-gradient(to bottom, #000 445px, rgba(0,0,0,.55) 497px, transparent 539px), linear-gradient(to right, transparent 18px, #000 43px, #000 347px, transparent 372px); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 445px, rgba(0,0,0,.55) 497px, transparent 539px), linear-gradient(to right, transparent 18px, #000 43px, #000 347px, transparent 372px); mask-composite: intersect; }
-.v .fig > [data-ci="1"] { -webkit-mask-image: linear-gradient(to bottom, #000 432px, rgba(0,0,0,.55) 481px, transparent 520px), linear-gradient(to right, transparent 32px, #000 57px, #000 333px, transparent 358px); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 432px, rgba(0,0,0,.55) 481px, transparent 520px), linear-gradient(to right, transparent 32px, #000 57px, #000 333px, transparent 358px); mask-composite: intersect; }
+.v .fig > [data-ci="1"] { -webkit-mask-image: linear-gradient(to bottom, #000 434px, rgba(0,0,0,.55) 495px, transparent 544px); mask-image: linear-gradient(to bottom, #000 434px, rgba(0,0,0,.55) 495px, transparent 544px); }
 
 
 .v .yue { position: absolute; left: 335px; top: 498px; width: 42px; height: 42px; z-index: 12; }
