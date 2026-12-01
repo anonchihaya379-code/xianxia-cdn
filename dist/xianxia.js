@@ -462,6 +462,7 @@ void main(){ vec4 t = texture(uTex, vUv); o = vec4(vDark * (t.a - t.rgb) + t.rgb
    - 第一次显示时才解析、载贴图；没好之前（以及没有 WebGL、贴图没载全时）显示静止图 rest
    - 有贴图没载到，只把那几张再试两次（隔 0.8 秒、2.5 秒），还是不行才退成静止图
    - 自己走帧：平时约 30 帧，点了以后几秒内跟屏幕走；不显示或页面在后台时停
+   - 藏起来时画布缩到 1×1 省内存，显示出来再恢复
    - react：点了触发什么，{ head, body, head3, body3 }，后两个是连点三下；每项是一串触发器，第一个只管脸
    - 低动效：身体不动，隔几秒眨一下；点了只放每项的第一个触发器 */
 (() => {
@@ -519,6 +520,9 @@ void main(){ vec4 t = texture(uTex, vUv); o = vec4(vDark * (t.a - t.rgb) + t.rgb
         const pl = player = new window.OpenBone.Player({ canvas: c, src: doc, stateMachine: 'fig', autoplay: false, scripts: 'none', audio: false, background: null,
           resolveImageUrl: src => cfg.images[src] || '',
           onStateChange: e => { log.push(e.to); if (log.length > 60) log.shift(); } });
+        // 播放器在画布藏起来（量到 0）时会改用整张画板的大小，手机上是 5136×6312、一千多 MB，标签页会被杀掉重开
+        const fit = pl.resize;
+        pl.resize = () => { if (c.clientWidth) fit.call(pl); else if (c.width > 1) c.width = c.height = 1; };
         await pl.ready;
         if (dead) return;
         const full = await refill(pl, doc);
